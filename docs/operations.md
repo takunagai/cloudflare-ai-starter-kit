@@ -18,7 +18,7 @@ Workersの環境別bindings・vars・Secretsを暗黙継承すると考えない
 
 ## ローカルの準備と確認
 
-1. Node.js 26.10.0とpnpm 12.6.0を用意する。
+1. Node.js 26.10.0とpnpm 12.10.0を用意する。
 2. `pnpm install --frozen-lockfile` でlockfileどおりに依存を入れる。
 3. `pnpm check` でlint・型検査・Workers向けテスト・buildを実行する。
 4. `pnpm db:migrate:local`でローカルSQLを適用後、`pnpm dev`、またはbuild後の `pnpm preview` で画面を確認する。

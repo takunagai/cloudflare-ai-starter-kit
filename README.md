@@ -23,7 +23,7 @@ Cloudflare WorkersとTanStack Startを使い、別プロジェクトへ複製す
 
 ## 最短の起動
 
-前提: **Node.js 26.10.0 / pnpm 12.6.0**。Nodeは26系Currentで、LTSではありません。`.node-version`と`package.json`を正本に、利用中のバージョン管理ツールで合わせてください。グローバル環境は自動変更しません。
+前提: **Node.js 26.10.0 / pnpm 12.10.0**。Nodeは26系Currentで、LTSではありません。`.node-version`と`package.json`を正本に、利用中のバージョン管理ツールで合わせてください。グローバル環境は自動変更しません。
 
 ```sh
 node --version
@@ -37,7 +37,7 @@ pnpm dev
 
 `.env` / `.dev.vars`の作成、Cloudflareログイン、リモートD1作成、メール設定はこの確認に不要です。ローカルDBは`.wrangler/`に保存されます。`pnpm test`は別の一時DBを使います。停止は起動ターミナルでCtrl+C。
 
-pnpm未導入なら、Nodeを合わせてからユーザー自身の環境設定として`npm install --global pnpm@12.6.0`で導入できます。Corepackの同梱は前提にしません。
+pnpm未導入なら、Nodeを合わせてからユーザー自身の環境設定として`npm install --global pnpm@12.10.0`で導入できます。Corepackの同梱は前提にしません。
 
 ## 機能
 
@@ -105,7 +105,7 @@ Git管理する`wrangler.jsonc`はローカル用・配備用のテンプレー�
 
 ## 困ったとき
 
-- **engineエラー**: Node 26.10.0とpnpm 12.6.0に合わせてからinstallします。
+- **engineエラー**: Node 26.10.0とpnpm 12.10.0に合わせてからinstallします。
 - **`no such table` / 登録失敗**: dev/preview停止後に`pnpm db:migrate:local`を実行します。
 - **ポート使用中**: 既存プロセスの用途を確認します。認証のローカル許可originは3000/4173です。別ポートを使う場合は認証設定も合わせてください。
 - **sandboxで`listen EPERM`**: workerdと事前生成にはローカルポートが必要です。許可された実行環境で検証します。
