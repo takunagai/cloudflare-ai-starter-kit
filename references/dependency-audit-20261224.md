@@ -72,4 +72,8 @@ overridesは増やしていない。wsだけをoverrideで固定する方法も�
 
 ## 検証（ローカル）
 
-`pnpm install`（pnpm 12.10.0、lockfile更新）、`pnpm audit`（検出なし）、`pnpm check`（lint・typecheck・test 49ファイル923件＋build fixture 8件・build）、build済みpreviewの`pnpm smoke`、`pnpm dev`を起動しての`pnpm smoke 3000`がすべて成功した。ローカルD1に未適用のmigrationはなく、migrationは実行していない。GitHub CIの結果はPRで別に確認する。実クラウドへは配備していない。
+`pnpm install`（pnpm 12.10.0、lockfile更新）、`pnpm audit`（検出なし）、`pnpm check`（lint・typecheck・test 49ファイル923件＋build fixture 8件・build）、build済みpreviewの`pnpm smoke`、`pnpm dev`を起動しての`pnpm smoke 3000`がすべて成功した。ローカルD1に未適用のmigrationはなく、migrationは実行していない。実クラウドへは配備していない。
+
+## 検証（GitHub）
+
+2026-12-24にPR #12のCIと、マージ後のmainのCI（どちらも`pnpm audit`を含む）が成功した。Dependabotの未解決アラートは5件から0件になった。個別更新のPR #10・#11は不要になったため閉じた。
