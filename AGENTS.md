@@ -14,7 +14,7 @@ Cloudflareを中心に、別プロジェクトへ複製して使えるAIアプ�
 
 ## 構成と変更方針
 
-- 開発・CIはNode.js **26.10.0**、pnpm **12.6.0**。`.node-version`、`package.json`、`pnpm-lock.yaml`を正本とする。グローバル環境を無断で変更しない。
+- 開発・CIはNode.js **26.10.0**、pnpm **12.10.0**。`.node-version`、`package.json`、`pnpm-lock.yaml`を正本とする。グローバル環境を無断で変更しない。
 - サーバーはCloudflare Workersのworkerd。React＋TanStack Start、Cloudflare Vite plugin、TypeScript、Tailwind CSS、Zodを使用する。Nodeだけの成功をWorkers互換の証拠にしない。
 - 単一パッケージ・主Workerを基本に、必要な境界だけを共通化する。不要なモノレポ、独自CLI、汎用プラグイン基盤を追加しない。ExperimentalなReact Server Componentsは導入しない。
 - 直接依存はexact version、推移依存はlockfileで固定する。他のパッケージマネージャーのlockfileを混在させない。

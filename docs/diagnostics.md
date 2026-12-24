@@ -33,7 +33,8 @@ install・build・テストの出力に次の警告が出ても、失敗の原�
 - TanStack route生成（`tsr generate`）で、依存内の循環参照に関する`replaceRouteChunk`警告が出る。生成・型検査・build・ブラウザ動作は成功する。依存更新時に再確認する。
 - 環境別buildのprerender時に、展開済み設定に`staging`/`production`の節がない旨の警告が出る。Worker名が意図した環境のものか、dry-runが成功するかで確認する。生成設定を手編集して警告を隠さない。
 - 一部のSDK配布物でsourcemapの元ファイルが同梱されていない旨の警告が出る（OpenRouterなど）。テストの失敗ではない。
-- `pnpm install`で`deprecated workers-ai-provider@4.0.0`と、下位依存`@esbuild-kit/core-utils`・`@esbuild-kit/esm-loader`のdeprecated警告が出る。前者は配布元がパッケージ全体を非推奨にしたもので、動作とauditには影響しない。移行は[現在地](current-state.md#次に進めること)の残件。後者はBetter Authの任意peerとして解決されるDrizzle CLIの下位依存で、アプリは使わない（[pnpmのoverrides](operations.md#pnpmのoverrides)）。
+- `pnpm install`で`deprecated workers-ai-provider@4.0.0`と、下位依存`@esbuild-kit/core-utils`・`@esbuild-kit/esm-loader`のdeprecated警告が出る。前者は配布元がパッケージ全体を非推奨にしたもので、動作とauditには影響しない。移行は[現在地](current-state.md#次に進めること)の残件。後者はBetter Authの任意peerとして解決されるDrizzle CLIの下位依存で、アプリは使わない（[pnpmのoverrides](operations.md#pnpmのoverrides)）。wrangler 4.175.0からは、wranglerが使う`cloudflare` SDKの下位依存`node-domexception`のdeprecated警告も出る。開発時だけの依存で、本番Workerには入らない。
+- wranglerの実行時（`pnpm typecheck`・`pnpm db:migrate:local`など）に、Cloudflareの新しいCLI（`cf`）を案内する警告`USE cf, THE CLOUDFLARE CLI`が出る。案内だけで、コマンドの成否には関係しない。`cf`は導入していない。
 - Workflowsの失敗系テストでは、ローカルruntimeが`WorkflowTimeoutError`、固定のtest failure、`SUMMARY_WORKFLOW_FAILED`のstackを出す。期待どおりの失敗経路で、実入力や秘密は使わない。
 
 ## 次に診断を実装するときの条件

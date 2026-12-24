@@ -18,7 +18,7 @@ falは従来の画像サンプルに加え、[画像・動画・音声の初版�
 
 | 層 | 推奨案 | 目的・代替案・留保 |
 | --- | --- | --- |
-| 開発環境 | Node.js 26.10.0 / pnpm 12.6.0 | グローバル環境は変更せず、`.node-version`と`package.json`の`engines`を正本とする |
+| 開発環境 | Node.js 26.10.0 / pnpm 12.10.0 | グローバル環境は変更せず、`.node-version`と`package.json`の`engines`を正本とする |
 | Web | React + TanStack Start / Router | strict peer解決・SSR・prerender・ブラウザ通信を確認。公式RC表記を了承して採用。基本機能に絞る |
 | ビルド | Vite / Cloudflare Vite plugin / Wrangler | 開発・previewのWorker処理をworkerdで実行 |
 | 品質 | TypeScript / Biome / Vitest / Cloudflare Vitest plugin | Vitestはpluginのpeerに合わせる |
