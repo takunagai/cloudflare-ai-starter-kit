@@ -47,4 +47,8 @@ workers-sdkの各版のタグにあるCHANGELOGを読んだ。major節と破壊�
 | 最終 | `pnpm install --frozen-lockfile`、`pnpm audit`、`pnpm check` | 成功（audit 0件） |
 | 最終 | build済みpreviewの`pnpm smoke`、`pnpm dev`を起動しての`pnpm smoke 3000` | 成功 |
 
-`Worker exited unexpectedly`は一度も出なかった。新しい種類の警告もない。ローカルD1に未適用のmigrationはなく、migrationは実行していない。実クラウドへは配備していない。GitHub CIの結果はこの表に含まない。
+`Worker exited unexpectedly`は一度も出なかった。新しい種類の警告もない。ローカルD1に未適用のmigrationはなく、migrationは実行していない。実クラウドへは配備していない。
+
+## 検証（GitHub）
+
+2026-12-25にPR #14のCI（49ファイル923件、HTTP smoke、`pnpm audit`）と、マージ後のmainのCIが成功した。Dependabotの未解決アラートは0件。
